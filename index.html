@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Court File App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#f2f4f7;padding:8px}
+
+.section{
+  background:#fff;
+  padding:14px;
+  margin-bottom:12px;
+  border-radius:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,.08)
+}
+
+h2{
+  text-align:center;
+  font-size:18px;
+  background:#1976d2;
+  color:#fff;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:12px
+}
+
+h3{
+  font-size:15px;
+  margin-bottom:8px;
+  color:#1565c0
+}
+
+input[type=date],
+input[type=text],
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  font-size:15px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  background:#fafafa
+}
+
+button{
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  font-size:15px;
+  border-radius:10px;
+  border:none;
+  background:#1976d2;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer
+}
+button:active{opacity:.85}
+
+/* FILE UPLOAD LABEL */
+.file-label{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  font-size:15px;
+  font-weight:700;
+  border-radius:10px;
+  border:2px dashed #1976d2;
+  background:#e3f2fd;
+  color:#1976d2;
+  text-align:center;
+  cursor:pointer
+}
+#excelFile{display:none}
+#fileName{
+  text-align:center;
+  font-size:13px;
+  color:#555;
+  margin-top:6px;
+  padding:4px
+}
+
+/* TABS */
+.tab-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:10px
+}
+.tab-btn{
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  background:#f5f5f5;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  color:#333
+}
+.tab-btn.active{
+  background:#1976d2;
+  color:#fff;
+  border-color:#1976d2
+}
+.tab-content{display:none}
+.tab-content.active{display:block}
+textarea{height:130px;resize:vertical;font-size:13px;margin-top:8px}
+
+/* SCAN BUTTONS */
+.scan-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+.btn-sent{background:#2e7d32}
+.btn-recv{background:#1565c0}
+.btn-down{background:#6a1b9a}
+.btn-red {background:#c62828}
+
+/* SCANNER OVERLAY */
+#scannerWrap{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:none;
+  z-index:999;
+  flex-direction:column;
+  align-items:center;
+  padding-top:16px
+}
+#scanStatus{
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  text-align:center;
+  padding:0 12px;
+  margin-bottom:12px
+}
+#reader{width:100%;max-width:480px}
+#closeScan{
+  max-width:480px;
+  background:#c62828;
+  margin-top:16px
+}
+
+/* NEXT DATE POPUP */
+#nextDatePopup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  z-index:1000;
+  align-items:center;
+  justify-content:center
+}
+#popupBox{
+  background:#fff;
+  padding:20px;
+  width:90%;
+  max-width:400px;
+  border-radius:14px
+}
+#popupBox h3{color:#1565c0;margin-bottom:4px}
+.btn-skip{background:#757575}
+
+/* TABLE */
+.table-wrap{
+  background:#fff;
+  border-radius:12px;
+  overflow-x:auto;
+  box-shadow:0 2px 6px rgba(0,0,0,.08)
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:960px;
+  font-size:13px
+}
+th,td{
+  border:1px solid #ddd;
+  padding:7px 8px;
+  text-align:left
+}
+th{background:#e3f2fd;color:#0d47a1;font-weight:700}
+tr:nth-child(even){background:#f9fbff}
+tr:hover{background:#e8f5e9}
+
+/* BADGES */
+.badge{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700
+}
+.badge-sent{background:#e8f5e9;color:#2e7d32}
+.badge-recv{background:#e3f2fd;color:#1565c0}
+
+/* REMARK INPUT IN TABLE */
+.remark-input{
+  width:100%;
+  min-width:110px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  padding:5px;
+  font-size:13px
+}
+
+/* STATS BAR */
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-bottom:12px
+}
+.stat-box{
+  background:#fff;
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.07)
+}
+.stat-num{font-size:22px;font-weight:800;color:#1976d2}
+.stat-label{font-size:11px;color:#777;margin-top:2px}
+</style>
+</head>
+<body>
+
+<h2>⚖️ Court File Manager</h2>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-box">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">Total Files</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" id="statSent" style="color:#2e7d32">0</div>
+    <div class="stat-label">Sent</div>
+  </div>
+  <div class="stat-box">
+    <div class="stat-num" id="statRecv" style="color:#1565c0">0</div>
+    <div class="stat-label">Received</div>
+  </div>
+</div>
+
+<!-- DATE & VERSION -->
+<div class="section">
+  <h3>📅 Working Date</h3>
+  <input type="date" id="workDate">
+  <select id="versionSelect" style="margin-top:8px"></select>
+</div>
+
+<!-- UPLOAD -->
+<div class="section">
+  <h3>📂 Upload Data</h3>
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab('excel')">📄 Excel File</button>
+    <button class="tab-btn" onclick="switchTab('csv')">📋 Paste CSV</button>
+  </div>
+
+  <!-- EXCEL TAB -->
+  <div class="tab-content active" id="tab-excel">
+    <label class="file-label" for="excelFile">
+      📁 Tap Here to Choose Excel File
+    </label>
+    <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+    <div id="fileName">No file chosen</div>
+    <button onclick="uploadExcel()">⬆️ Upload Excel</button>
+  </div>
+
+  <!-- CSV PASTE TAB -->
+  <div class="tab-content" id="tab-csv">
+    <p style="font-size:12px;color:#666;margin-top:8px;line-height:1.5">
+      Excel se data copy karke neeche paste karo.<br>
+      <b>Format:</b> SrNo, CaseNo, PartyName, Section, PS<br>
+      (Ek line = ek record)
+    </p>
+    <textarea id="csvPaste" placeholder="1, CR-123/2024, Ram Kumar, 302 IPC, Sadar&#10;2, CR-124/2024, Sita Devi, 420 IPC, Civil Lines"></textarea>
+    <button onclick="uploadCSV()">⬆️ Upload CSV Data</button>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="section">
+  <h3>🔍 Search</h3>
+  <input type="text" id="searchBox" placeholder="Case no, party name se search karo...">
+</div>
+
+<!-- SCAN -->
+<div class="section">
+  <h3>📷 Scan QR Code</h3>
+  <div class="scan-actions">
+    <button class="btn-sent" onclick="scanSent()">📤 Scan SENT</button>
+    <button class="btn-recv" onclick="scanReceived()">📥 Scan RECEIVED</button>
+  </div>
+</div>
+
+<!-- DOWNLOAD -->
+<div class="section">
+  <button class="btn-down" onclick="downloadExcel()">📥 Download Excel</button>
+</div>
+
+<!-- TABLE -->
+<div class="table-wrap" style="margin-bottom:16px">
+  <table id="table">
+    <tr><td style="padding:20px;color:#999;text-align:center">Pehle date aur data upload karo</td></tr>
+  </table>
+</div>
+
+<!-- ===== SCANNER OVERLAY ===== -->
+<div id="scannerWrap">
+  <div id="scanStatus">📷 QR Code ke saamne camera rakho</div>
+  <div id="reader"></div>
+  <button id="closeScan" onclick="stopScanner()">❌ Scanner Band Karo</button>
+</div>
+
+<!-- ===== NEXT DATE POPUP ===== -->
+<div id="nextDatePopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center">
+  <div id="popupBox">
+    <h3>📅 Agli Tarikh Daalo</h3>
+    <input type="date" id="nextDateInput">
+    <button onclick="saveNextDate()">✅ Save Karo</button>
+    <button class="btn-skip" onclick="skipNextDate()">⏭️ Skip</button>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+/* ─── GLOBALS ─── */
+let db;
+let currentData      = [];
+let currentUploadId  = null;
+let scanMode         = "";
+let lastReceivedIndex= null;
+let currentSearch    = "";
+let html5QrCode      = null;
+let scannerRunning   = false;
+
+/* ─── VIBRATION ─── */
+function vibrate(type){
+  if(!navigator.vibrate) return;
+  if(type==="success")  navigator.vibrate(200);
+  if(type==="received") navigator.vibrate([200,100,200]);
+  if(type==="error")    navigator.vibrate([100,100,100]);
+}
+
+/* ─── INDEXEDDB INIT ─── */
+let dbReq = indexedDB.open("CourtDB", 1);
+dbReq.onupgradeneeded = e => {
+  let d = e.target.result;
+  if(!d.objectStoreNames.contains("uploads"))
+    d.createObjectStore("uploads", { keyPath:"id", autoIncrement:true });
+};
+dbReq.onsuccess = e => {
+  db = e.target.result;
+  // auto-load today's date
+  let today = new Date().toISOString().split("T")[0];
+  document.getElementById("workDate").value = today;
+  loadVersions();
+};
+dbReq.onerror = () => alert("Database error. Please reload the app.");
+
+/* ─── TAB SWITCH ─── */
+function switchTab(tab){
+  document.querySelectorAll(".tab-btn").forEach((b,i) =>
+    b.classList.toggle("active", (i===0 && tab==="excel") || (i===1 && tab==="csv"))
+  );
+  document.getElementById("tab-excel").classList.toggle("active", tab==="excel");
+  document.getElementById("tab-csv").classList.toggle("active", tab==="csv");
+}
+
+/* ─── FILE NAME DISPLAY ─── */
+document.getElementById("excelFile").addEventListener("change", function(){
+  document.getElementById("fileName").textContent =
+    this.files[0] ? "✅ " + this.files[0].name : "No file chosen";
+});
+
+/* ─── LOAD VERSIONS ─── */
+document.getElementById("workDate").addEventListener("change", loadVersions);
+
+function loadVersions(){
+  if(!db) return;
+  let date = document.getElementById("workDate").value;
+  let tx = db.transaction("uploads","readonly");
+  tx.objectStore("uploads").getAll().onsuccess = e => {
+    let all  = e.target.result;
+    let data = all.filter(r => r.date === date);
+
+    let sel = document.getElementById("versionSelect");
+    sel.innerHTML = "";
+
+    if(data.length === 0){
+      let opt = document.createElement("option");
+      opt.textContent = "-- Koi upload nahi --";
+      sel.appendChild(opt);
+      currentData = [];
+      drawTable([]);
+      updateStats();
+      return;
+    }
+
+    data.forEach(r => {
+      let opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = "Upload " + r.version + " (" + r.data.length + " records)";
+      sel.appendChild(opt);
+    });
+
+    let latest = data[data.length - 1];
+    currentUploadId = latest.id;
+    sel.value = latest.id;
+    currentData = latest.data;
+    applySearch();
+    updateStats();
+  };
+}
+
+document.getElementById("versionSelect").addEventListener("change", () => {
+  let id = parseInt(document.getElementById("versionSelect").value);
+  if(!id) return;
+  currentUploadId = id;
+  let tx = db.transaction("uploads","readonly");
+  tx.objectStore("uploads").get(id).onsuccess = e => {
+    if(e.target.result){
+      currentData = e.target.result.data;
+      applySearch();
+      updateStats();
+    }
+  };
+});
+
+/* ─── MAKE ROW ─── */
+function makeRow(r){
+  return {
+    srno      : r[0] || "",
+    caseno    : String(r[1] || "").trim(),
+    partyname : r[2] || "",
+    section   : r[3] || "",
+    ps        : r[4] || "",
+    sent      : "",
+    received  : "",
+    receiveddate : "",
+    nextdate  : "",
+    remark    : ""
+  };
+}
+
+/* ─── SAVE NEW UPLOAD ─── */
+function saveNewUpload(newData){
+  let date = document.getElementById("workDate").value;
+  let tx   = db.transaction("uploads","readwrite");
+  let store= tx.objectStore("uploads");
+
+  store.getAll().onsuccess = ev => {
+    let sameDate = ev.target.result.filter(r => r.date === date);
+    let version  = sameDate.length + 1;
+
+    store.add({ date, version, data: newData }).onsuccess = ev2 => {
+      currentUploadId = ev2.target.result;
+      currentData     = newData;
+      loadVersions();
+      alert("✅ Upload " + version + " saved!\n" + newData.length + " records loaded.");
+    };
+  };
+}
+
+/* ─── UPLOAD EXCEL ─── */
+function uploadExcel(){
+  let date = document.getElementById("workDate").value;
+  if(!date){ alert("Pehle date select karo"); return; }
+
+  let file = document.getElementById("excelFile").files[0];
+  if(!file){ alert("Excel file choose karo"); return; }
+
+  let reader = new FileReader();
+  reader.onload = e => {
+    try{
+      let wb   = XLSX.read(e.target.result, { type:"binary" });
+      let ws   = wb.Sheets[wb.SheetNames[0]];
+      let rows = XLSX.utils.sheet_to_json(ws, { header:1, defval:"" });
+      rows.shift(); // remove header
+
+      let newData = rows
+        .filter(r => r.some(c => String(c).trim() !== ""))
+        .map(makeRow);
+
+      if(!newData.length){ alert("Excel mein koi data nahi mila"); return; }
+      saveNewUpload(newData);
+    } catch(err){
+      alert("File read error: " + err.message + "\nCSV paste try karo.");
+    }
+  };
+  reader.onerror = () => alert("File open nahi hui.\nCSV paste method try karo.");
+  reader.readAsBinaryString(file);
+}
+
+/* ─── UPLOAD CSV PASTE ─── */
+function uploadCSV(){
+  let date = document.getElementById("workDate").value;
+  if(!date){ alert("Pehle date select karo"); return; }
+
+  let text = document.getElementById("csvPaste").value.trim();
+  if(!text){ alert("Pehle data paste karo"); return; }
+
+  let rows = text.split("\n")
+    .map(line => line.split(",").map(c => c.trim()))
+    .filter(r => r.length >= 2 && r[1]);
+
+  if(!rows.length){ alert("Valid data nahi mila. Format check karo."); return; }
+
+  let newData = rows.map(makeRow);
+  saveNewUpload(newData);
+  document.getElementById("csvPaste").value = "";
+}
+
+/* ─── SAVE TO DB ─── */
+function saveToDB(){
+  if(!currentUploadId) return;
+  let tx = db.transaction("uploads","readwrite");
+  tx.objectStore("uploads").get(currentUploadId).onsuccess = e => {
+    let record = e.target.result;
+    if(record){
+      record.data = currentData;
+      tx.objectStore("uploads").put(record);
+    }
+  };
+}
+
+/* ─── SEARCH ─── */
+document.getElementById("searchBox").addEventListener("input", () => {
+  currentSearch = document.getElementById("searchBox").value.toLowerCase().trim();
+  applySearch();
+});
+
+function applySearch(){
+  let filtered = currentSearch
+    ? currentData.filter(r =>
+        Object.values(r).join(" ").toLowerCase().includes(currentSearch))
+    : currentData;
+  drawTable(filtered);
+}
+
+/* ─── STATS ─── */
+function updateStats(){
+  document.getElementById("statTotal").textContent = currentData.length;
+  document.getElementById("statSent").textContent  = currentData.filter(r => r.sent === "YES").length;
+  document.getElementById("statRecv").textContent  = currentData.filter(r => r.received === "YES").length;
+}
+
+/* ─── SCANNER ─── */
+function scanSent()     { scanMode = "SENT";     startScanner(); }
+function scanReceived() { scanMode = "RECEIVED"; startScanner(); }
+
+function startScanner(){
+  if(!currentData.length){ alert("Pehle data upload karo"); return; }
+
+  let wrap = document.getElementById("scannerWrap");
+  wrap.style.display = "flex";
+  document.getElementById("scanStatus").textContent =
+    "📷 Mode: " + scanMode + " — QR Code ke saamne rakho";
+
+  if(html5QrCode){ html5QrCode.clear(); html5QrCode = null; }
+
+  html5QrCode = new Html5Qrcode("reader");
+
+  html5QrCode.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: { width: 250, height: 250 } },
+    (decodedText) => {
+      stopScanner();
+      handleScan(decodedText.trim());
+    },
+    () => {} // ignore frame errors
+  ).catch(err => {
+    alert("Camera error: " + err + "\nCamera permission allow karo.");
+    stopScanner();
+  });
+
+  scannerRunning = true;
+}
+
+function stopScanner(){
+  document.getElementById("scannerWrap").style.display = "none";
+  if(html5QrCode && scannerRunning){
+    html5QrCode.stop()
+      .then(() => { html5QrCode.clear(); html5QrCode = null; scannerRunning = false; })
+      .catch(() => { html5QrCode = null; scannerRunning = false; });
+  }
+}
+
+/* ─── HANDLE SCAN ─── */
+function handleScan(code){
+  let idx = currentData.findIndex(r => r.caseno === code);
+
+  if(idx === -1){
+    alert("❌ File Nahi Mili!\nScanned Code: " + code);
+    vibrate("error");
+    return;
+  }
+
+  if(scanMode === "SENT"){
+    if(currentData[idx].sent === "YES"){
+      alert("⚠️ Yeh file pehle se SENT hai!\nCase: " + code);
+      vibrate("error");
+      return;
+    }
+    currentData[idx].sent = "YES";
+    saveToDB();
+    applySearch();
+    updateStats();
+    alert("✅ SENT!\nCase: " + code);
+    vibrate("success");
+    return;
+  }
+
+  if(scanMode === "RECEIVED"){
+    if(currentData[idx].sent !== "YES"){
+      alert("⚠️ Yeh file abhi SENT nahi hui!\nPehle SENT scan karo.\nCase: " + code);
+      vibrate("error");
+      return;
+    }
+    if(currentData[idx].received === "YES"){
+      alert("⚠️ Yeh file pehle se RECEIVED hai!\nCase: " + code);
+      vibrate("error");
+      return;
+    }
+    currentData[idx].received     = "YES";
+    currentData[idx].receiveddate = new Date().toLocaleDateString("en-IN");
+    lastReceivedIndex = idx;
+    saveToDB();
+    applySearch();
+    updateStats();
+    alert("✅ RECEIVED!\nCase: " + code);
+    vibrate("received");
+
+    // Show next date popup
+    let popup = document.getElementById("nextDatePopup");
+    popup.style.display = "flex";
+  }
+}
+
+/* ─── NEXT DATE ─── */
+function saveNextDate(){
+  let val = document.getElementById("nextDateInput").value;
+  if(!val){ alert("Date daalo"); return; }
+  currentData[lastReceivedIndex].nextdate = val;
+  document.getElementById("nextDatePopup").style.display = "none";
+  document.getElementById("nextDateInput").value = "";
+  saveToDB();
+  applySearch();
+}
+
+function skipNextDate(){
+  document.getElementById("nextDatePopup").style.display = "none";
+  document.getElementById("nextDateInput").value = "";
+}
+
+/* ─── UPDATE REMARK ─── */
+function updateRemark(caseno, val){
+  let idx = currentData.findIndex(r => r.caseno === caseno);
+  if(idx !== -1){
+    currentData[idx].remark = val;
+    saveToDB();
+  }
+}
+
+/* ─── DRAW TABLE ─── */
+function drawTable(data){
+  let t = document.getElementById("table");
+
+  if(!data.length){
+    t.innerHTML = `<tr><td style="padding:24px;color:#aaa;text-align:center;font-size:14px">
+      Koi record nahi mila</td></tr>`;
+    return;
+  }
+
+  let html = `
+    <tr>
+      <th>Sr No</th>
+      <th>Case No</th>
+      <th>Party Name</th>
+      <th>Section</th>
+      <th>P.S.</th>
+      <th>Sent</th>
+      <th>Received</th>
+      <th>Recv Date</th>
+      <th>Next Date</th>
+      <th>Remark</th>
+    </tr>
+  `;
+
+  data.forEach(r => {
+    let sentBadge = r.sent === "YES"
+      ? '<span class="badge badge-sent">✔ SENT</span>' : '';
+    let recvBadge = r.received === "YES"
+      ? '<span class="badge badge-recv">✔ RECV</span>' : '';
+
+    html += `
+      <tr>
+        <td>${r.srno}</td>
+        <td><b>${r.caseno}</b></td>
+        <td>${r.partyname}</td>
+        <td>${r.section}</td>
+        <td>${r.ps}</td>
+        <td>${sentBadge}</td>
+        <td>${recvBadge}</td>
+        <td>${r.receiveddate}</td>
+        <td>${r.nextdate}</td>
+        <td>
+          <input
+            class="remark-input"
+            value="${r.remark}"
+            placeholder="Remark..."
+            onchange="updateRemark('${r.caseno}', this.value)"
+          >
+        </td>
+      </tr>
+    `;
+  });
+
+  t.innerHTML = html;
+}
+
+/* ─── DOWNLOAD EXCEL ─── */
+function downloadExcel(){
+  if(!currentData.length){ alert("Download karne ke liye koi data nahi"); return; }
+  let date = document.getElementById("workDate").value;
+  let ws   = XLSX.utils.json_to_sheet(currentData);
+  let wb   = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Court Data");
+  XLSX.writeFile(wb, "Court_" + date + ".xlsx");
+}
+</script>
+</body>
+</html>
