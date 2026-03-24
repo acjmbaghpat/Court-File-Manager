@@ -196,72 +196,61 @@ tr:hover{background:#f8fafc}
 /* backup sections */
 .bk-sec{border-color:#7c3aed!important;background:#faf5ff!important}
 .dz-sec{border-color:var(--dan)!important;background:#fef2f2!important}
-/* ── LOGIN ── */
-#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:#fff;border-radius:20px;padding:32px 24px;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
-.login-logo{font-size:52px;margin-bottom:4px}
-.login-title{font-size:21px;font-weight:800;color:var(--p);margin-bottom:3px}
-.login-sub{font-size:13px;color:var(--mu);margin-bottom:22px}
-#loginId,#loginPwd{width:100%;padding:13px 16px;margin-bottom:12px;font-size:15px;border:1.5px solid var(--bdr);border-radius:12px;font-family:inherit;outline:none;background:#f8fafc;color:var(--txt);display:block}
-#loginId:focus,#loginPwd:focus{border-color:var(--p);background:#fff}
-#loginBtn{width:100%;padding:14px;background:var(--p);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(79,70,229,.4);transition:all .15s}
-#loginBtn:active{transform:scale(.97)}
-#loginErr{color:#e03030;font-size:13px;font-weight:600;margin-top:10px;min-height:18px}
-/* ── SYNC ── */
-#syncDot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:7px;vertical-align:middle;transition:background .3s}
-#syncDot.synced{background:#4ade80}
-#syncDot.syncing{background:#fbbf24;animation:pulse 1s infinite}
-#syncDot.offline{background:#f87171}
-#syncDot.nosync{background:#94a3b880}
-/* ── OVERDUE ── */
-.card-od span{color:#ef4444!important}
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#4f46e5,#7c3aed);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lbox{background:#fff;border-radius:20px;padding:32px 24px;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center}
+.lbox .ico{font-size:52px}.lbox .ttl{font-size:21px;font-weight:800;color:var(--p);margin-bottom:3px}
+.lbox .sub{font-size:13px;color:var(--mu);margin-bottom:22px}
+#lid,#lpwd{width:100%;padding:13px 16px;margin-bottom:12px;font-size:15px;border:1.5px solid var(--bdr);border-radius:12px;font-family:inherit;outline:none;background:#f8fafc;display:block}
+#lid:focus,#lpwd:focus{border-color:var(--p)}
+#lbtn{width:100%;padding:14px;background:var(--p);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+#lerr{color:#e03030;font-size:13px;font-weight:600;margin-top:10px;min-height:18px}
+/* SYNC DOT */
+#syncDot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:7px;vertical-align:middle}
+#syncDot.ok{background:#4ade80}#syncDot.busy{background:#fbbf24;animation:pulse 1s infinite}
+#syncDot.err{background:#f87171}#syncDot.off{background:#94a3b840}
+/* OVERDUE */
 .ov-item{background:#fff;border:1.5px solid #fca5a5;border-radius:10px;padding:12px 14px;margin-bottom:9px}
-.ov-item-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ov-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
 .ov-cn{font-weight:700;color:var(--p);font-size:15px}
 .ov-days{color:#ef4444;font-size:12px;font-weight:700;background:#fee2e2;padding:2px 8px;border-radius:5px}
 .ov-pt{color:var(--mu);font-size:12px;margin-bottom:8px}
-.ov-rem{width:100%;padding:9px 12px;border:1.5px solid var(--bdr);border-radius:8px;font-size:13px;font-family:inherit;resize:none;background:#f8fafc;color:var(--txt)}
-.ov-rem:focus{border-color:var(--p);outline:none;background:#fff}
-.remind-wrap{margin-top:10px;border-top:1px solid var(--bdr);padding-top:10px}
-.remind-lbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
-.remind-opts{display:flex;gap:6px;flex-wrap:wrap}
-.ropt{padding:6px 12px;border-radius:7px;border:1.5px solid var(--bdr);background:#f8fafc;color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.ov-rem{width:100%;padding:9px 12px;border:1.5px solid var(--bdr);border-radius:8px;font-size:13px;font-family:inherit;resize:none;background:#f8fafc}
+.ov-rem:focus{border-color:var(--p);outline:none}
+.ov-rdiv{margin-top:9px;border-top:1px solid var(--bdr);padding-top:9px}
+.ov-rlbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+.ov-ropts{display:flex;gap:6px;flex-wrap:wrap}
+.ropt{padding:6px 12px;border-radius:7px;border:1.5px solid var(--bdr);background:#f8fafc;color:var(--mu);font-size:12px;font-weight:600;cursor:pointer}
 .ropt.on{background:#ede9fe;border-color:var(--p);color:var(--p)}
-.ropt.cancel-r{border-color:#fca5a5;color:#ef4444}
-.ropt.cancel-r.on{background:#fee2e2;border-color:#ef4444}
-.ov-save-btn{width:100%;padding:11px;background:var(--suc);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px}
-.custom-days-input{width:70px;padding:6px 10px;border:1.5px solid var(--p);border-radius:7px;font-size:13px;font-family:inherit;text-align:center}
-/* ── J/O BUTTONS ── */
+.ropt.cx{border-color:#fca5a5;color:#ef4444}.ropt.cx.on{background:#fee2e2;border-color:#ef4444}
+.ov-save{width:100%;padding:11px;background:var(--suc);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px}
+/* JO BUTTONS */
 .jo-row{display:flex;gap:10px;margin-top:14px}
-.jo-btn{flex:1;padding:14px 10px;border:2.5px solid;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;transition:all .15s;background:#fff;letter-spacing:.5px}
-.jo-btn.jail{border-color:#ef4444;color:#ef4444}
-.jo-btn.jail.on{background:#ef4444;color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.35)}
-.jo-btn.old{border-color:#7c3aed;color:#7c3aed}
-.jo-btn.old.on{background:#7c3aed;color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
-.jo-label{font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-top:14px;display:block}
-/* ── FIREBASE SETTINGS ── */
+.jo-btn{flex:1;padding:14px 10px;border:2.5px solid;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;background:#fff;transition:all .15s}
+.jo-btn.j{border-color:#ef4444;color:#ef4444}.jo-btn.j.on{background:#ef4444;color:#fff}
+.jo-btn.o{border-color:#7c3aed;color:#7c3aed}.jo-btn.o.on{background:#7c3aed;color:#fff}
+.jo-lbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-top:14px;display:block}
+/* FIREBASE SECTION */
 .fb-sec{border-color:#f59e0b!important;background:#fffbeb!important}
-#fbStatus{font-size:12px;margin-top:8px;padding:8px 12px;border-radius:7px;display:none}
 </style>
 </head>
 <body>
-
-<!-- ══ LOGIN SCREEN ══ -->
+<!-- LOGIN -->
 <div id="loginScreen">
-  <div class="login-box">
-    <div class="login-logo">⚖️</div>
-    <div class="login-title">Court Manager</div>
-    <div class="login-sub">Baghpat District Court — Staff Portal</div>
-    <input type="text" id="loginId" placeholder="User ID" autocomplete="off" onkeydown="if(event.key==='Enter')document.getElementById('loginPwd').focus()">
-    <input type="password" id="loginPwd" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
-    <button id="loginBtn" onclick="doLogin()">🔐 Login</button>
-    <div id="loginErr"></div>
+  <div class="lbox">
+    <div class="ico">⚖️</div>
+    <div class="ttl">Court Manager</div>
+    <div class="sub">Baghpat District Court</div>
+    <input type="text" id="lid" placeholder="User ID" autocomplete="off" onkeydown="if(event.key==='Enter')document.getElementById('lpwd').focus()">
+    <input type="password" id="lpwd" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button id="lbtn" onclick="doLogin()">🔐 Login</button>
+    <div id="lerr"></div>
   </div>
 </div>
 
 <!-- ══ APP HEADER ══ -->
 <div id="app-hdr">
-  <div id="app-hdr-title">⚖️ Court Manager + 📁 Bundle Tracker<span id="syncDot" class="nosync" title="Firebase Sync"></span></div>
+  <div id="app-hdr-title">⚖️ Court Manager + 📁 Bundle Tracker <span id="syncDot" class="off" title="Firebase Sync Status"></span></div>
   <div id="tab-bar">
     <button class="tab-btn on" onclick="switchTab('cfm')">⚖️ Court Files</button>
     <button class="tab-btn"   onclick="switchTab('bundle')">📁 Bundle</button>
@@ -278,12 +267,12 @@ tr:hover{background:#f8fafc}
     <input type="date" id="workDate">
     <select id="versionSelect"></select>
   </div>
-  <div class="dash" style="grid-template-columns:repeat(2,1fr)">
+  <div class="dash">
     <div class="card">📁 Total<br><span id="totalCount">0</span></div>
     <div class="card">📤 Sent<br><span id="sentCount">0</span></div>
     <div class="card">📥 Received<br><span id="receivedCount">0</span></div>
-    <div class="card" id="overdueCard" onclick="openOverdueModal()" style="cursor:pointer;border-color:#fca5a5">⏰ Overdue<br><span id="overdueCount" style="color:#ef4444">0</span></div>
-    <div class="card" style="grid-column:1/-1">💾 Storage<br><span id="storageUsage" style="font-size:12px;color:var(--mu)">...</span></div>
+    <div class="card" onclick="openOverdueModal()" style="cursor:pointer" id="ovCard">⏰ Overdue<br><span id="overdueCount" style="color:#ef4444">0</span></div>
+    <div class="card" style="grid-column:span 4">💾 Storage<br><span id="storageUsage" style="font-size:12px;color:var(--mu)">...</span></div>
   </div>
   <div class="sec">
     <h3>📥 Excel Upload</h3>
@@ -318,15 +307,15 @@ tr:hover{background:#f8fafc}
   <div class="twrap"><table id="cfmTable"></table></div>
   <div class="sec fb-sec">
     <h3 style="color:#d97706">🔥 Firebase Sync</h3>
-    <div id="fbStatus"></div>
-    <input type="text" id="fbApiKey" placeholder="Firebase API Key (console se copy karo)" style="margin-bottom:8px">
-    <input type="text" id="fbMsgId" placeholder="messagingSenderId" style="margin-bottom:8px">
-    <input type="text" id="fbAppId" placeholder="appId (1:xxx:web:xxx)" style="margin-bottom:8px">
-    <div class="g2">
-      <button class="btn btn-a" onclick="saveFBConfig()" style="margin-top:0">💾 Save & Connect</button>
-      <button class="btn btn-g" onclick="clearFBConfig()" style="margin-top:0">🗑 Reset</button>
+    <div id="fbMsg" style="font-size:12px;padding:8px 12px;border-radius:7px;display:none;margin-bottom:8px"></div>
+    <input type="text" id="fbKey" placeholder="apiKey (AIzaSy...)" style="margin-bottom:8px">
+    <input type="text" id="fbMid" placeholder="messagingSenderId" style="margin-bottom:8px">
+    <input type="text" id="fbAid" placeholder="appId (1:xxx:web:xxx)">
+    <div class="g2" style="margin-top:10px">
+      <button class="btn btn-a" onclick="fbSaveConfig()" style="margin-top:0">💾 Connect</button>
+      <button class="btn btn-g" onclick="fbReset()" style="margin-top:0">🗑 Reset</button>
     </div>
-    <div style="color:var(--mu);font-size:11px;margin-top:8px">Firebase Console → Project Settings → Your App (Web) → Config se values copy karo</div>
+    <div style="color:var(--mu);font-size:11px;margin-top:8px">Firebase Console → Project Settings → Web App → Config</div>
   </div>
   <div class="sec bk-sec">
     <h3 style="color:#7c3aed">🗄️ Backup &amp; Restore</h3>
@@ -454,10 +443,10 @@ tr:hover{background:#f8fafc}
     <div class="mt">📅 Next Hearing Date</div>
     <div class="msub" id="nd-lbl"></div>
     <input type="date" id="ndInput">
-    <span class="jo-label">📋 Case Type (optional)</span>
+    <span class="jo-lbl">📋 Case Type (optional)</span>
     <div class="jo-row">
-      <button class="jo-btn jail" id="jailBtn" onclick="toggleJO('J')">🔒 J — Jail</button>
-      <button class="jo-btn old"  id="oldBtn"  onclick="toggleJO('O')">📂 O — Old</button>
+      <button class="jo-btn j" id="jBtn" onclick="toggleJO('J')">🔒 J — Jail</button>
+      <button class="jo-btn o" id="oBtn" onclick="toggleJO('O')">📂 O — Old</button>
     </div>
     <button class="btn btn-s" onclick="saveNextDate()" style="margin-top:14px">✅ Save Date</button>
     <button class="btn btn-g" onclick="closeNDModal()" style="margin-top:8px">❌ Skip</button>
@@ -508,25 +497,24 @@ tr:hover{background:#f8fafc}
 </div>
 
 <div id="toast"></div>
+<div id="toast"></div>
 
-<!-- ══ OVERDUE MODAL ══ -->
+<!-- OVERDUE MODAL -->
 <div class="modal" id="ovModal">
   <div class="msh" style="max-height:92vh;overflow-y:auto">
-    <div class="mt">⏰ Overdue Files (15+ Din)</div>
-    <div class="msub">Ye files SENT hain lekin abhi tak RECEIVED nahi aayi</div>
+    <div class="mt">⏰ Overdue Files (15+ Din Sent, Received Nahi)</div>
+    <div class="msub">In files pe follow-up karein</div>
     <div id="ovList"></div>
-    <button class="btn btn-g" onclick="document.getElementById('ovModal').classList.remove('on')" style="margin-top:4px">✕ Band Karo</button>
+    <button class="btn btn-g" onclick="document.getElementById('ovModal').classList.remove('on')" style="margin-top:6px">✕ Band Karo</button>
   </div>
 </div>
-
-
 
 <script>
 // ════════════════════════════════════════
 // IndexedDB
 // ════════════════════════════════════════
-const DB_NAME='CourtFileManagerDB', DB_VER=3;
-const SV='versions', SM='metadata', SB='bundles', SR='reminders';
+const DB_NAME='CourtFileManagerDB', DB_VER=2;
+const SV='versions', SM='metadata', SB='bundles';
 let db;
 function openDB(){
   return new Promise((res,rej)=>{
@@ -537,7 +525,6 @@ function openDB(){
       if(!d.objectStoreNames.contains(SV))  d.createObjectStore(SV,{keyPath:'workDate'});
       if(!d.objectStoreNames.contains(SM))  d.createObjectStore(SM,{keyPath:'key'});
       if(!d.objectStoreNames.contains(SB))  d.createObjectStore(SB,{keyPath:'id'});
-      if(!d.objectStoreNames.contains(SR))  d.createObjectStore(SR,{keyPath:'caseno'});
     };
     r.onsuccess=e=>{db=e.target.result;res(db);};
     r.onerror=e=>rej(e.target.errorCode);
@@ -561,11 +548,6 @@ const idbGB  = id=>idbTx(SB,'readonly',s=>s.get(id));
 const idbSBn = obj=>idbTx(SB,'readwrite',s=>s.put(obj));
 const idbDB  = id=>idbTx(SB,'readwrite',s=>s.delete(id));
 const idbAB  = ()=>idbTx(SB,'readonly',s=>s.getAll());
-// Reminders
-const idbGR  = cn=>idbTx(SR,'readonly',s=>s.get(cn)).then(r=>r||null);
-const idbSR  = obj=>idbTx(SR,'readwrite',s=>s.put(obj));
-const idbDR  = cn=>idbTx(SR,'readwrite',s=>s.delete(cn));
-const idbARR = ()=>idbTx(SR,'readonly',s=>s.getAll());
 
 // ════════════════════════════════════════
 // SHARED HELPERS
@@ -618,17 +600,19 @@ function getCFMRecord(caseNo){
 // CFM INIT
 // ════════════════════════════════════════
 window.onload=async()=>{
-  // Login check
-  checkLogin();
+  // Login
+  if(sessionStorage.getItem('crtLogin')!=='1'){
+    document.getElementById('loginScreen').style.display='flex';
+  } else {
+    document.getElementById('loginScreen').style.display='none';
+  }
+  // Firebase config load
+  fbLoadConfig();
   try{
     await openDB();
     workDate.value=new Date().toISOString().split("T")[0];
     await loadVersions();await loadCurV();await loadLocal();
     updateSU();bInit();
-    // Load saved FB config
-    loadFBConfig();
-    // Check reminders
-    setTimeout(checkDueReminders, 1500);
   }catch(e){console.error("Init:",e);}
 };
 async function updateSU(){
@@ -648,12 +632,7 @@ async function loadVersions(){
 }
 async function saveCurV(){await idbSM('cv_'+workDate.value,upV);}
 async function loadCurV(){const v=await idbGM('cv_'+workDate.value);upV=parseInt(v)||1;versionSelect.value=upV;}
-async function saveLocal(){
-  try{
-    await idbSM(dKey(),cData);
-    fbSyncCFM(); // Firebase sync
-  }catch(e){console.error(e);}
-}
+async function saveLocal(){try{await idbSM(dKey(),cData);fbPush();}catch(e){console.error(e);}}
 async function loadLocal(){
   try{const s=await idbGM(dKey());if(s&&Array.isArray(s)){cData=s;cData.forEach(r=>r.searchableText=gSrch(r));}else cData=[];}
   catch(e){cData=[];}
@@ -672,18 +651,17 @@ function updateDash(){
   document.getElementById("tabAllCount").innerText=t;
   document.getElementById("tabPSentCount").innerText=ps;
   document.getElementById("tabPRecvdCount").innerText=pr;
-  // Overdue: SENT but NOT RECEIVED and sentdate >= 15 days ago
+  // Overdue count
   const today=new Date();today.setHours(0,0,0,0);
   const od=cData.filter(r=>{
-    if(r.sent!=="Sent"||r.received==="Received")return false;
-    if(!r.sentdate)return false;
+    if(r.sent!=="Sent"||r.received==="Received"||!r.sentdate)return false;
     const sd=new Date(r.sentdate);sd.setHours(0,0,0,0);
     return Math.floor((today-sd)/86400000)>=15;
   });
-  document.getElementById("overdueCount").innerText=od.length;
-  const oc=document.getElementById("overdueCard");
-  oc.style.borderColor=od.length>0?'#ef4444':'#e2e8f0';
-  oc.style.background=od.length>0?'#fff5f5':'#fff';
+  const oc=document.getElementById("overdueCount");
+  if(oc)oc.innerText=od.length;
+  const ovCard=document.getElementById("ovCard");
+  if(ovCard){ovCard.style.borderColor=od.length>0?'#fca5a5':'var(--bdr)';ovCard.style.background=od.length>0?'#fff5f5':'var(--sur)';}
 }
 function setFilter(f){
   aFilter=f;
@@ -821,9 +799,7 @@ async function manualAction(mode){
   const rec=cData[idx];
   if(mode==="SENT"){
     if(rec.sent==="Sent"){showMS("ℹ️ Already SENT: "+cn,"info");speak("Already sent");return;}
-    cData[idx].sent="Sent";
-    cData[idx].sentdate=new Date().toISOString().split("T")[0];
-    cData[idx].searchableText=gSrch(cData[idx]);
+    cData[idx].sent="Sent";cData[idx].sentdate=new Date().toISOString().split("T")[0];cData[idx].searchableText=gSrch(cData[idx]);
     showMS("✅ SENT: "+cn,"ok");speak("File sent");manualCaseInput.value="";
     // Hide bundle entry
     await hideBundleEntry(cn);
@@ -852,30 +828,23 @@ function scrollToFile(cn){
 // ════════════════════════════════════════
 // CFM NEXT DATE MODAL
 // ════════════════════════════════════════
-// J/O case type
-let ndCaseType = null;
-function toggleJO(type){
-  ndCaseType = ndCaseType===type ? null : type;
-  document.getElementById('jailBtn').classList.toggle('on', ndCaseType==='J');
-  document.getElementById('oldBtn').classList.toggle('on',  ndCaseType==='O');
+// J/O state
+let ndJO=null;
+function toggleJO(t){
+  ndJO=ndJO===t?null:t;
+  document.getElementById('jBtn').classList.toggle('on',ndJO==='J');
+  document.getElementById('oBtn').classList.toggle('on',ndJO==='O');
 }
+function resetJO(){ndJO=null;const j=document.getElementById('jBtn'),o=document.getElementById('oBtn');if(j)j.classList.remove('on');if(o)o.classList.remove('on');}
 
 function openNDModal(cn){
-  ndCaseType=null;
-  document.getElementById('jailBtn').classList.remove('on');
-  document.getElementById('oldBtn').classList.remove('on');
+  resetJO();
   const rec=cData.find(r=>r.caseno===cn);
   document.getElementById("nd-lbl").textContent=(rec?rec.partyname+" — ":"")+cn;
   document.getElementById("ndInput").value="";
   document.getElementById("ndModal").classList.add("on");
 }
-function closeNDModal(){
-  ndCaseType=null;
-  document.getElementById('jailBtn').classList.remove('on');
-  document.getElementById('oldBtn').classList.remove('on');
-  document.getElementById("ndModal").classList.remove("on");
-  lastRcvCase=null;
-}
+function closeNDModal(){resetJO();document.getElementById("ndModal").classList.remove("on");lastRcvCase=null;}
 document.getElementById("ndModal").addEventListener("click",function(e){if(e.target===this)closeNDModal();});
 
 async function saveNextDate(){
@@ -885,11 +854,9 @@ async function saveNextDate(){
   const idx=cData.findIndex(r=>r.caseno===lastRcvCase);
   if(idx!==-1){
     cData[idx].nextdate=d;
-    // J/O remark append
-    if(ndCaseType){
-      const typeStr = ndCaseType==='J' ? 'Jail' : 'Old';
-      const existing = (cData[idx].remark||'').trim();
-      cData[idx].remark = existing ? existing+' | '+typeStr : typeStr;
+    if(ndJO){
+      const tag=ndJO==='J'?'Jail':'Old';
+      cData[idx].remark=((cData[idx].remark||'').trim()+(cData[idx].remark?' | ':'')+tag).trim();
     }
     cData[idx].searchableText=gSrch(cData[idx]);
   }
@@ -897,8 +864,7 @@ async function saveNextDate(){
   const dt=new Date(d);
   speak("Next date "+dt.getUTCDate()+" "+dt.toLocaleDateString("en-IN",{month:"long",timeZone:"UTC"}));
   drawTable(getFiltered());await saveLocal();
-  ndCaseType=null;
-  lastRcvCase=null;
+  resetJO();lastRcvCase=null;
 }
 
 // ════════════════════════════════════════
@@ -1042,9 +1008,7 @@ async function handleCFMScan(code,mode){
   if(idx===-1){showSC('❌ Not Found: '+code,'#e03030');speak("File not found");return;}
   if(mode==='SENT'){
     if(cData[idx].sent==="Sent"){showSC('ℹ️ Already Sent: '+code,'#d97706');speak("Already sent");return;}
-    cData[idx].sent="Sent";
-    cData[idx].sentdate=new Date().toISOString().split("T")[0];
-    cData[idx].searchableText=gSrch(cData[idx]);
+    cData[idx].sent="Sent";cData[idx].sentdate=new Date().toISOString().split("T")[0];cData[idx].searchableText=gSrch(cData[idx]);
     showSC('✅ SENT: '+code,'#18a558');speak("File sent");
     await hideBundleEntry(code); // ← AUTO HIDE FROM BUNDLE
   } else {
@@ -1434,7 +1398,7 @@ async function confirmMismatch(){
   const id=mmPending.id, prevSD=bASD;
   bASD=mmSD;
   const obj={id,md:bAMD,sd:bASD,col:bAC,at:Date.now(),st:'placed',hidden:false};
-  bFiles[id]=obj; await idbSBn(obj); fbSyncBundle(obj);
+  bFiles[id]=obj; await idbSBn(obj);
   showSC('✅ '+id+` → Date ${bAMD}/${bASD}-${dispCol(bAC)}`,'#18a558');
   speak(bAMD+' '+dispCol(bAC),'hi-IN');
   bUpdateSP(); bRenderGrid();
@@ -1552,242 +1516,176 @@ function bFCHTML(f,showLoc){
     </div>
   </div>`;
 }
-// ════════════════════════════════════════
+
+// ══════════════════════════════════════
 // LOGIN
-// ════════════════════════════════════════
-const VALID_ID='baghpatcourtstaff', VALID_PWD='27031994';
-function checkLogin(){
-  const logged=sessionStorage.getItem('courtLoggedIn');
-  if(logged==='1') document.getElementById('loginScreen').style.display='none';
-}
+// ══════════════════════════════════════
 function doLogin(){
-  const id=document.getElementById('loginId').value.trim();
-  const pwd=document.getElementById('loginPwd').value.trim();
-  const err=document.getElementById('loginErr');
-  if(id===VALID_ID && pwd===VALID_PWD){
-    sessionStorage.setItem('courtLoggedIn','1');
+  const id=document.getElementById('lid').value.trim();
+  const pw=document.getElementById('lpwd').value.trim();
+  if(id==='baghpatcourtstaff'&&pw==='27031994'){
+    sessionStorage.setItem('crtLogin','1');
     document.getElementById('loginScreen').style.display='none';
-    err.textContent='';
   } else {
-    err.textContent='❌ Wrong ID ya Password!';
-    document.getElementById('loginPwd').value='';
-    document.getElementById('loginPwd').focus();
+    document.getElementById('lerr').textContent='❌ Wrong ID ya Password!';
+    document.getElementById('lpwd').value='';
   }
 }
 
-// ════════════════════════════════════════
-// FIREBASE CONFIG & SYNC
-// ════════════════════════════════════════
-let fbApp=null, fbDb=null, fbSyncing=false;
-const FB_PROJECT='court-file-system';
-const FB_STORED_KEY='courtFBConfig';
+// ══════════════════════════════════════
+// FIREBASE SYNC
+// ══════════════════════════════════════
+let _fbDb=null;
+const FB_KEY='crtFBCfg';
 
-function setSyncDot(state){
-  const d=document.getElementById('syncDot');
-  d.className=state; // synced / syncing / offline / nosync
-}
+function setSyncDot(s){const d=document.getElementById('syncDot');if(d)d.className=s;}
+function fbMsg(msg,cls){const el=document.getElementById('fbMsg');if(!el)return;el.textContent=msg;el.className=cls;el.style.display='block';if(cls==='s-ok')setTimeout(()=>el.style.display='none',4000);}
 
-function loadFBConfig(){
+function fbLoadConfig(){
   try{
-    const cfg=JSON.parse(localStorage.getItem(FB_STORED_KEY)||'{}');
-    if(cfg.apiKey){
-      document.getElementById('fbApiKey').value=cfg.apiKey||'';
-      document.getElementById('fbMsgId').value=cfg.messagingSenderId||'';
-      document.getElementById('fbAppId').value=cfg.appId||'';
-      initFirebase(cfg);
+    const cfg=JSON.parse(localStorage.getItem(FB_KEY)||'null');
+    if(cfg&&cfg.apiKey){
+      if(document.getElementById('fbKey'))document.getElementById('fbKey').value=cfg.apiKey||'';
+      if(document.getElementById('fbMid'))document.getElementById('fbMid').value=cfg.messagingSenderId||'';
+      if(document.getElementById('fbAid'))document.getElementById('fbAid').value=cfg.appId||'';
+      fbInit(cfg);
     }
   }catch(e){}
 }
 
-function saveFBConfig(){
-  const apiKey=document.getElementById('fbApiKey').value.trim();
-  const msgId=document.getElementById('fbMsgId').value.trim();
-  const appId=document.getElementById('fbAppId').value.trim();
-  if(!apiKey||!appId){setFBStatus('❌ API Key aur App ID zaroori hain','s-err');return;}
-  const cfg={apiKey,messagingSenderId:msgId,appId,projectId:FB_PROJECT,authDomain:FB_PROJECT+'.firebaseapp.com',storageBucket:FB_PROJECT+'.appspot.com'};
-  localStorage.setItem(FB_STORED_KEY,JSON.stringify(cfg));
-  initFirebase(cfg);
+function fbSaveConfig(){
+  const apiKey=(document.getElementById('fbKey').value||'').trim();
+  const mid=(document.getElementById('fbMid').value||'').trim();
+  const aid=(document.getElementById('fbAid').value||'').trim();
+  if(!apiKey||!aid){fbMsg('❌ API Key aur App ID zaroori hain','s-err');return;}
+  const cfg={apiKey,messagingSenderId:mid,appId:aid,projectId:'court-file-system',authDomain:'court-file-system.firebaseapp.com',storageBucket:'court-file-system.appspot.com'};
+  localStorage.setItem(FB_KEY,JSON.stringify(cfg));
+  fbInit(cfg);
 }
 
-function clearFBConfig(){
-  localStorage.removeItem(FB_STORED_KEY);
-  fbApp=null;fbDb=null;
-  setSyncDot('nosync');
-  setFBStatus('Firebase reset ho gaya','s-info');
+function fbReset(){
+  localStorage.removeItem(FB_KEY);_fbDb=null;setSyncDot('off');fbMsg('Firebase reset ho gaya','s-info');
 }
 
-function initFirebase(cfg){
+let _fbUnsub=null;
+function fbInit(cfg){
   try{
-    if(fbApp){try{firebase.app().delete();}catch(e){}}
-    fbApp=firebase.initializeApp(cfg);
-    fbDb=firebase.firestore(fbApp);
-    setSyncDot('synced');
-    setFBStatus('✅ Firebase connected: '+FB_PROJECT,'s-ok');
-    // Start listeners
-    fbListenCFM();
-  }catch(e){
-    setSyncDot('offline');
-    setFBStatus('❌ Firebase error: '+e.message,'s-err');
-  }
+    if(firebase.apps.length)firebase.apps.forEach(a=>a.delete());
+    firebase.initializeApp(cfg);
+    _fbDb=firebase.firestore();
+    setSyncDot('ok');
+    fbMsg('✅ Firebase connected!','s-ok');
+    fbStartListen();
+  }catch(e){_fbDb=null;setSyncDot('err');fbMsg('❌ '+e.message,'s-err');}
 }
 
-function setFBStatus(msg,cls){
-  const el=document.getElementById('fbStatus');
-  el.textContent=msg;el.className=cls;el.style.display='block';
-  if(cls==='s-ok')setTimeout(()=>{el.style.display='none';},4000);
-}
-
-// Sync CFM data to Firestore
-async function fbSyncCFM(){
-  if(!fbDb||!cData.length)return;
-  try{
-    setSyncDot('syncing');
-    const docId=dKey();
-    await fbDb.collection('cfm_data').doc(docId).set({data:cData,updatedAt:Date.now()});
-    setSyncDot('synced');
-  }catch(e){setSyncDot('offline');}
-}
-
-// Listen for CFM updates from other devices
-let fbCFMUnsub=null;
-function fbListenCFM(){
-  if(!fbDb)return;
-  if(fbCFMUnsub)fbCFMUnsub();
+function fbStartListen(){
+  if(!_fbDb)return;
+  if(_fbUnsub)_fbUnsub();
   const docId=dKey();
-  fbCFMUnsub=fbDb.collection('cfm_data').doc(docId).onSnapshot(snap=>{
+  _fbUnsub=_fbDb.collection('cfm').doc(docId).onSnapshot(snap=>{
     if(!snap.exists)return;
-    const remote=snap.data();
-    if(!remote||!remote.data)return;
-    // Only update if remote is newer and we're not actively typing
+    const rem=snap.data();
+    if(!rem||!rem.data)return;
     const active=document.activeElement;
-    const isTyping=active&&active.dataset&&active.dataset.caseno;
-    if(!isTyping){
-      cData=remote.data;
-      cData.forEach(r=>r.searchableText=gSrch(r));
-      drawTable(getFiltered());updateDash();
-      setSyncDot('synced');
-    }
-  },err=>{setSyncDot('offline');});
+    if(active&&active.dataset&&active.dataset.caseno)return;
+    cData=rem.data;cData.forEach(r=>r.searchableText=gSrch(r));
+    drawTable(getFiltered());updateDash();setSyncDot('ok');
+  },()=>setSyncDot('err'));
 }
 
-// Sync bundle file to Firestore
-async function fbSyncBundle(obj){
-  if(!fbDb)return;
-  try{await fbDb.collection('bundles').doc(obj.id).set(obj);}catch(e){}
-}
-async function fbDeleteBundle(id){
-  if(!fbDb)return;
-  try{await fbDb.collection('bundles').doc(id).delete();}catch(e){}
+async function fbPush(){
+  if(!_fbDb||!cData.length)return;
+  try{
+    setSyncDot('busy');
+    await _fbDb.collection('cfm').doc(dKey()).set({data:cData,at:Date.now()});
+    setSyncDot('ok');
+  }catch(e){setSyncDot('err');}
 }
 
-// ════════════════════════════════════════
+// Patch saveLocal to also push to Firebase
+const _origSaveLocal=saveLocal;
+// We override after original is defined — just call fbPush after save
+const _origSL=saveLocal;
+window._fbHookReady=true;
+
+// ══════════════════════════════════════
 // OVERDUE MODAL
-// ════════════════════════════════════════
-let overdueReminders={};
+// ══════════════════════════════════════
+let _ovRemSel={};
 
-async function openOverdueModal(){
-  // Load all reminders
-  try{const all=await idbARR();overdueReminders={};all.forEach(r=>overdueReminders[r.caseno]=r);}catch(e){}
-
+function openOverdueModal(){
   const today=new Date();today.setHours(0,0,0,0);
-  const odList=cData.filter(r=>{
-    if(r.sent!=="Sent"||r.received==="Received")return false;
-    if(!r.sentdate)return false;
+  const od=cData.filter(r=>{
+    if(r.sent!=="Sent"||r.received==="Received"||!r.sentdate)return false;
     const sd=new Date(r.sentdate);sd.setHours(0,0,0,0);
-    const diff=Math.floor((today-sd)/86400000);
-    // Check if reminder snoozed
-    const rem=overdueReminders[r.caseno];
-    if(rem&&rem.snoozedUntil){
-      const su=new Date(rem.snoozedUntil);su.setHours(0,0,0,0);
-      if(today<su)return false; // still snoozed
-    }
-    return diff>=15;
+    return Math.floor((today-sd)/86400000)>=15;
   }).map(r=>{
     const sd=new Date(r.sentdate);sd.setHours(0,0,0,0);
     return{...r,daysOld:Math.floor((today-sd)/86400000)};
   }).sort((a,b)=>b.daysOld-a.daysOld);
 
-  if(!odList.length){
-    showToast('✅ Koi overdue file nahi!');return;
-  }
+  if(!od.length){showToast('✅ Koi overdue file nahi!');return;}
+  _ovRemSel={};
 
-  const html=odList.map(r=>{
-    const rem=overdueReminders[r.caseno];
-    const remVal=rem?rem.remark||'':'';
+  document.getElementById('ovList').innerHTML=od.map(r=>{
     const cn=String(r.caseno).replace(/'/g,"\\'");
-    return`<div class="ov-item" id="ovi-${r.caseno}">
-      <div class="ov-item-hd">
-        <span class="ov-cn">${esc(r.caseno)}</span>
-        <span class="ov-days">📅 ${r.daysOld} din</span>
-      </div>
-      <div class="ov-pt">👤 ${esc(r.partyname||'')} ${r.section?'| '+esc(r.section):''}${r.ps?'| '+esc(r.ps):''}</div>
-      <textarea class="ov-rem" id="ovrem-${r.caseno}" rows="2" placeholder="Remark likhein...">${esc(remVal)}</textarea>
-      <div class="remind-wrap">
-        <div class="remind-lbl">🔔 Reminder — Kitne din baad:</div>
-        <div class="remind-opts" id="remopts-${r.caseno}">
-          <button class="ropt" onclick="selRemind('${cn}',3)">3 Din</button>
-          <button class="ropt" onclick="selRemind('${cn}',7)">7 Din</button>
-          <button class="ropt" onclick="selRemind('${cn}',14)">14 Din</button>
-          <button class="ropt cancel-r" onclick="selRemind('${cn}',0)">❌ Cancel</button>
+    return`<div class="ov-item" id="ovi-${esc(r.caseno)}">
+      <div class="ov-hd"><span class="ov-cn">${esc(r.caseno)}</span><span class="ov-days">${r.daysOld} din</span></div>
+      <div class="ov-pt">👤 ${esc(r.partyname||'')}${r.section?' | '+esc(r.section):''}${r.ps?' | '+esc(r.ps):''}</div>
+      <textarea class="ov-rem" id="ovr-${esc(r.caseno)}" rows="2" placeholder="Remark...">${esc(r.remark||'')}</textarea>
+      <div class="ov-rdiv">
+        <div class="ov-rlbl">🔔 Reminder — Kitne din baad?</div>
+        <div class="ov-ropts" id="rops-${esc(r.caseno)}">
+          <button class="ropt" onclick="selR('${cn}',3)">3 Din</button>
+          <button class="ropt" onclick="selR('${cn}',7)">7 Din</button>
+          <button class="ropt" onclick="selR('${cn}',15)">15 Din</button>
+          <button class="ropt cx" onclick="selR('${cn}',0)">❌ Cancel</button>
         </div>
       </div>
-      <button class="ov-save-btn" onclick="saveOverdueNote('${cn}')">💾 Save</button>
+      <button class="ov-save" onclick="ovSave('${cn}')">💾 Save</button>
     </div>`;
   }).join('');
-  document.getElementById('ovList').innerHTML=html;
   document.getElementById('ovModal').classList.add('on');
 }
 
-let selectedReminders={};
-function selRemind(cn,days){
-  selectedReminders[cn]=days;
-  const opts=document.querySelectorAll(`#remopts-${cn} .ropt`);
-  opts.forEach(o=>o.classList.remove('on'));
-  if(days===0){
-    // find cancel button
-    opts[opts.length-1].classList.add('on');
-  } else {
-    const map={3:0,7:1,14:2};
-    if(map[days]!==undefined)opts[map[days]].classList.add('on');
-  }
+function selR(cn,days){
+  _ovRemSel[cn]=days;
+  const btns=document.querySelectorAll(`#rops-${cn} .ropt`);
+  btns.forEach((b,i)=>{
+    b.classList.remove('on');
+    if(days===0&&i===3)b.classList.add('on');
+    else if(days===3&&i===0)b.classList.add('on');
+    else if(days===7&&i===1)b.classList.add('on');
+    else if(days===15&&i===2)b.classList.add('on');
+  });
 }
 
-async function saveOverdueNote(cn){
-  const remark=document.getElementById('ovrem-'+cn)?.value||'';
-  const remDays=selectedReminders[cn]??null;
-  const today=new Date().toISOString().split('T')[0];
-  let snoozedUntil=null;
-  if(remDays===0){snoozedUntil=null;}
-  else if(remDays){const d=new Date();d.setDate(d.getDate()+remDays);snoozedUntil=d.toISOString().split('T')[0];}
-
-  const obj={caseno:cn,remark,snoozedUntil,savedAt:today};
-  await idbSR(obj);
-  overdueReminders[cn]=obj;
-  // Also update remark in cData
+async function ovSave(cn){
+  const remark=(document.getElementById('ovr-'+cn)||{}).value||'';
+  const days=_ovRemSel[cn]??null;
+  // Update remark in cData
   const idx=cData.findIndex(r=>r.caseno===cn);
-  if(idx!==-1&&remark){cData[idx].remark=remark;cData[idx].searchableText=gSrch(cData[idx]);await saveLocal();}
-  const msg=remDays===0?'❌ Reminder cancel':'✅ Saved'+(snoozedUntil?' | Reminder: '+snoozedUntil:'');
+  if(idx!==-1){
+    if(remark)cData[idx].remark=remark;
+    // Store reminder info
+    if(days!==null){
+      if(days===0){
+        delete cData[idx]._reminder;
+      } else {
+        const rd=new Date();rd.setDate(rd.getDate()+days);
+        cData[idx]._reminder=rd.toISOString().split('T')[0];
+      }
+    }
+    cData[idx].searchableText=gSrch(cData[idx]);
+    await saveLocal();
+  }
+  const msg=days===0?'❌ Reminder cancel hua':'✅ Saved'+(days?' | '+days+' din mein reminder':'');
   showToast(msg);
-  // Remove from view
   const el=document.getElementById('ovi-'+cn);
   if(el){el.style.opacity='0.4';el.style.pointerEvents='none';}
-  delete selectedReminders[cn];
 }
 
-async function checkDueReminders(){
-  try{
-    const all=await idbARR();
-    const today=new Date();today.setHours(0,0,0,0);
-    const due=all.filter(r=>{
-      if(!r.snoozedUntil)return false;
-      const su=new Date(r.snoozedUntil);su.setHours(0,0,0,0);
-      return today>=su;
-    });
-    if(due.length>0){
-      showToast(`🔔 ${due.length} overdue reminder(s) aaj due hain!`,'w');
-    }
-  }catch(e){}
-}
 
 </script>
 </body>
